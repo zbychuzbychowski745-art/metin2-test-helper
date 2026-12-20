@@ -6,7 +6,7 @@ import csv
 import ctypes
 from ctypes import wintypes
 
-PROCESS_NAME = "metin2client.bin"
+PROCESS_NAME = "metin2.bin"
 
 WM_KEYDOWN = 0x0100
 WM_KEYUP = 0x0101

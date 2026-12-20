@@ -1,0 +1,36 @@
+
+name: Build Metin2 Test Helper
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Pobierz projekt
+        uses: actions/checkout@v4
+
+      - name: Przygotuj Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Zainstaluj biblioteki
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller keyboard pyautogui pygetwindow
+
+      - name: Zbuduj EXE
+        run: |
+          pyinstaller --onefile --windowed --name "Metin2 Test Helper" main.py
+
+      - name: Udostępnij gotowy program
+        uses: actions/upload-artifact@v4
+        with:
+          name: Metin2-Test-Helper-Windows-x64
+          path: dist/Metin2 Test Helper.exe
